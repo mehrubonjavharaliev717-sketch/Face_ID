@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Identix — Ro'yxatdan O'tish{% endblock %}
+
+{% block content %}
+<div class="register-wrapper">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="register-container">
+        <!-- Left Panel -->
+        <div class="register-left">
+            <a href="/" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Orqaga
+            </a>
+            <div class="left-content">
+                <div class="brand-badge">IDENTIX</div>
+                <h2>Yangi hisob<br>yarating</h2>
+                <p>Face ID texnologiyasi bilan o'zingizni xavfsiz identifikatsiya qiling</p>
+                <div class="steps-list">
+                    <div class="step active" id="step-indicator-1">
+                        <div class="step-num">01</div>
+                        <div class="step-text">
+                            <strong>Ma'lumotlar</strong>
+                            <span>Shaxsiy ma'lumotlarni kiriting</span>
+                        </div>
+                    </div>
+                    <div class="step" id="step-indicator-2">
+                        <div class="step-num">02</div>
+                        <div class="step-text">
+                            <strong>Face ID</strong>
+                            <span>Yuzingizni skanerlang</span>
+                        </div>
+                    </div>
+                    <div class="step" id="step-indicator-3">
+                        <div class="step-num">03</div>
+                        <div class="step-text">
+                            <strong>Tayyor!</strong>
+                            <span>Hisobingiz yaratildi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="register-right">
+            <!-- Step 1: Form -->
+            <div class="form-step active" id="step-1">
+                <div class="step-header">
+                    <span class="step-badge">Qadam 1 / 2</span>
+                    <h3>Shaxsiy ma'lumotlar</h3>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Ism</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+                            <input type="text" id="name" placeholder="Ismingiz" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Familiya</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+                            <input type="text" id="lastname" placeholder="Familiyangiz" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Username</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <input type="text" id="username" placeholder="@username" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Parol</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <input type="password" id="password" placeholder="••••••••">
+                            <button class="toggle-pass" onclick="togglePass('password')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Parolni takrorlang</label>
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <input type="password" id="confirm-password" placeholder="••••••••">
+                            <button class="toggle-pass" onclick="togglePass('confirm-password')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="error-msg" id="form-error"></div>
+                <button class="btn-next" onclick="goToFaceID()">
+                    <span>Face ID ga o'tish</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <!-- Step 2: Face ID -->
+            <div class="form-step" id="step-2">
+                <div class="step-header">
+                    <span class="step-badge">Qadam 2 / 2</span>
+                    <h3>Face ID Skanerlash</h3>
+                    <p class="step-desc">Kameraga to'g'ri qarang va tugmani bosing</p>
+                </div>
+
+                <div class="face-scanner">
+                    <div class="scanner-frame">
+                        <div class="corner tl"></div>
+                        <div class="corner tr"></div>
+                        <div class="corner bl"></div>
+                        <div class="corner br"></div>
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                        <div class="scan-line"></div>
+                        <div class="face-guide">
+                            <div class="guide-oval"></div>
+                        </div>
+                    </div>
+                    <div class="scanner-status" id="scanner-status">
+                        <div class="status-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <span>Kamera ishga tushirilmoqda...</span>
+                    </div>
+                </div>
+
+                <div class="captured-preview" id="captured-preview" style="display:none;">
+                    <img id="captured-img" src="" alt="Captured">
+                    <div class="capture-success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Yuz muvaffaqiyatli saqlanmoqda</span>
+                    </div>
+                </div>
+
+                <div class="face-btns">
+                    <button class="btn-capture" id="capture-btn" onclick="capturePhoto()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="4"/>
+                        </svg>
+                        Face ID Olish
+                    </button>
+                    <button class="btn-retake" id="retake-btn" onclick="retakePhoto()" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/>
+                        </svg>
+                        Qayta olish
+                    </button>
+                </div>
+
+                <div class="face-actions">
+                    <button class="btn-back-step" onclick="goBack()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        Orqaga
+                    </button>
+                    <button class="btn-submit" id="submit-btn" onclick="submitRegister()" disabled>
+                        <span>Ro'yxatdan o'tish</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                </div>
+
+                <div class="error-msg" id="face-error"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/register.js"></script>
+{% endblock %}

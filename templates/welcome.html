@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Identix — Xush Kelibsiz!{% endblock %}
+
+{% block content %}
+<div class="welcome-wrapper">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="confetti-container" id="confetti"></div>
+
+    <div class="welcome-card">
+        <div class="check-ring">
+            <div class="check-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="welcome-badge">Registration Complete</div>
+
+        <h1 class="welcome-title">
+            Welcome,<br>
+            <span class="name-highlight">{{ user.name }} {{ user.lastname }}</span>
+        </h1>
+
+        <p class="welcome-message">
+            Thank you for registering!<br>
+            Your identity has been securely verified.
+        </p>
+
+        <div class="user-card">
+            <div class="user-avatar">
+                {{ user.name[0] | upper }}{{ user.lastname[0] | upper }}
+            </div>
+            <div class="user-info">
+                <strong>{{ user.name }} {{ user.lastname }}</strong>
+                <span>@{{ user.username }}</span>
+            </div>
+            <div class="verified-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                Verified
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat">
+                <span class="stat-value">✓</span>
+                <span class="stat-label">Face ID Saved</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-value">✓</span>
+                <span class="stat-label">Profile Active</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">Complete</span>
+            </div>
+        </div>
+
+        <a href="/" class="btn-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Go to Home
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/welcome.js"></script>
+{% endblock %}
